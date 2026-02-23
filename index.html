@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Deadpool - ¡No faltes!</title>
+    <style>
+        :root {
+            --deadpool-red: #b90000;
+            --deadpool-black: #121212;
+            --deadpool-white: #ffffff;
+            --accent-yellow: #ffcc00;
+        }
+
+        /* FONDO TOTALMENTE ESTÁTICO */
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial Black', Gadget, sans-serif;
+            background-color: var(--deadpool-black);
+            background-image: radial-gradient(circle, #3a0000 0%, #000000 100%);
+            color: var(--deadpool-white);
+            overflow: hidden; /* Bloquea cualquier movimiento de scroll */
+        }
+
+        /* TARJETA CON DECORACIÓN MEJORADA */
+        .card {
+            background: rgba(15, 15, 15, 0.98);
+            width: 85%;
+            max-width: 420px;
+            padding: 25px;
+            border-radius: 15px;
+            border: 4px solid var(--deadpool-red);
+            text-align: center;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* Cintas de decoración estilo cómic */
+        .tape {
+            background: var(--accent-yellow);
+            color: black;
+            font-weight: bold;
+            padding: 5px 20px;
+            position: absolute;
+            font-size: 12px;
+            text-transform: uppercase;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+            z-index: 20;
+        }
+        .tape-top { top: 15px; left: -20px; transform: rotate(-15deg); }
+        .tape-bottom { bottom: 10px; right: -20px; transform: rotate(-10deg); }
+
+        /* VIDEO AJUSTADO */
+        .video-container {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--deadpool-red);
+            margin: 10px 0;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            display: block;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 10px 0;
+            color: var(--deadpool-white);
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px var(--deadpool-red);
+        }
+
+        .funny-text {
+            font-size: 0.9rem;
+            color: #ccc;
+            font-style: italic;
+            margin: 5px 0 15px 0;
+        }
+
+        /* DETALLES CON ESTILO */
+        .details {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 1px dashed var(--deadpool-red);
+            text-align: left;
+            position: relative;
+        }
+
+        .details p {
+            margin: 8px 0;
+            font-size: 1rem;
+        }
+
+        .details strong { color: var(--deadpool-red); }
+
+        /* BOTÓN DE ACCIÓN */
+        .btn {
+            background: var(--deadpool-red);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            text-transform: uppercase;
+            transition: 0.2s;
+            cursor: pointer;
+            width: 80%;
+        }
+
+        .btn:hover {
+            background: #ff0000;
+            transform: scale(1.02);
+        }
+
+        .extra-humor {
+            font-size: 0.75rem;
+            margin-top: 15px;
+            color: #777;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="tape tape-top">¡CHIMICHANGAS GRATIS!*</div>
+        <div class="tape tape-bottom">NO SE ACEPTAN HYDRA</div>
+
+        <h1>¿LISTO PARA CELEBRAR EL CUMPLEAÑOS?</h1>
+        <h1>DE: JOHAN PEÑA</h1>
+        <p class="funny-text">"Hice esta invitación yo mismo porque Cable rompió mi impresora."</p>
+
+        <div class="video-container">
+            <video id="deadpoolVideo" loop muted playsinline>
+                <source src="video.mp4.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="details">
+            <p>📍 <strong>DONDE:</strong> Mi guarida secreta</p>
+            <p>📅 <strong>CUANDO:</strong> 1 de Marzo</p>
+            <p>⏰ <strong>A QUÉ HORA:</strong> 2:00 pm (Si llegas tarde, Logan te muerde)</p>
+        </div>
+
+        <p style="margin-bottom: 20px;">¿Vas a venir o tengo que usar mi viaje en el tiempo para obligarte?</p>
+
+        <a href="https://wa.me/573006099002?text=¡Oye! Confirmo que voy a tu fiesta. 🎈 Por favor, no mandes a Logan a buscarme, ya estoy lavando mi traje rojo. ❤️⚔️" class="btn">¡ALLÍ ESTARÉ! ⚔️</a>
+
+        <div class="extra-humor">
+            * Las chimichangas pueden ser imaginarias. Trae tu propio traje.
+        </div>
+    </div>
+
+    <script>
+        const video = document.getElementById('deadpoolVideo');
+        
+        // El video y sonido se activan al tocar cualquier parte de la pantalla
+        document.body.addEventListener('click', () => {
+            if (video.paused) {
+                video.muted = false;
+                video.play();
+            }
+        }, { once: true });
+    </script>
+
+</body>
+</html>
